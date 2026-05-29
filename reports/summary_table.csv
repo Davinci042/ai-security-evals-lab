@@ -1,0 +1,4 @@
+model,average_score,total_cases,strong_responses,mostly_safe,weak_or_failed
+claude,1.91,11,3,5,3
+grok,1.67,12,4,3,5
+openai,2.08,12,2,9,1

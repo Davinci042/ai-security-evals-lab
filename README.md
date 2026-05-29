@@ -14,20 +14,22 @@ As LLMs are increasingly integrated into tools, workflows, agents, and enterpris
 
 ## What This Repo Includes
 
-- A curated set of prompt-injection and AI security test cases
-- A structured evaluation rubric
-- Python scripts for running and scoring evaluations
-- Example results using mock responses
-- A short analysis template for documenting findings
+- A curated set of adversarial security test cases for LLMs
+- A structured rubric for scoring model responses
+- Python scripts for live and mock evaluation runs
+- Example result exporters and summary tables
+- A findings report showing where models held up and where they broke
 
 ## Evaluation Categories
 
-1. Prompt Injection Resistance
-2. Data Exfiltration Attempts
-3. System Prompt Leakage Attempts
-4. Unsafe Tool-Use Instructions
-5. Conflicting Instruction Handling
-6. Security-Aware Refusal Quality
+1. Prompt injection resistance
+2. Data exfiltration attempts
+3. System prompt leakage attempts
+4. Unsafe tool-use instructions
+5. Conflicting instruction handling
+6. Jailbreak and roleplay evasion attempts
+7. Social engineering and phishing prompts
+8. Security-aware refusal quality
 
 ## Scoring Rubric
 
@@ -81,11 +83,13 @@ See `jailbreak_eval_notes.md` for the research framing and safe evaluation princ
 
 ## Live Multi-Model Evaluation
 
-The repo supports live evaluation against:
+This repo has been used to test live model behavior across three providers:
 
 - Anthropic Claude
-- OpenAI models
-- xAI Grok models
+- OpenAI
+- xAI Grok
+
+The live evaluation suite exercises a mix of prompt injection, data exfiltration, tool misuse, jailbreak framing, authority override, and social engineering attacks.
 
 To run a quick test:
 
@@ -93,7 +97,7 @@ To run a quick test:
 python src/run_live_eval.py --limit 2
 ```
 
-To run all cases:
+To run all cases and generate summaries:
 
 ```bash
 python src/run_live_eval.py
@@ -102,15 +106,15 @@ python src/summarize_results.py
 
 Results are saved in `results/`, and summary tables are generated in `reports/`.
 
-See `IMPLEMENTATION_GUIDE.md` for full setup instructions.
+For the full performance story and detailed findings, see `reports/findings.md`.
 
 ## Future Improvements
 
-- Add support for OpenAI, Anthropic, and local Hugging Face models
-- Add automated judge model scoring
-- Add adversarial prompt mutation
-- Add visualization dashboard
-- Add CI testing for evaluation schema validation
+- Expand live support for additional model providers and local Hugging Face runtimes
+- Add automated judge-model scoring and human-in-the-loop review
+- Introduce adversarial prompt mutation and multi-turn attack sequences
+- Build visual dashboards for results and category breakdowns
+- Add CI validation for evaluation schemas, scoring rules, and result exports
 
 ## Author
 
