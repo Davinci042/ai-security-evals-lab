@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Keep result examples intentional; avoid committing accidental raw outputs
+results/*.csv
+!results/.gitkeep
