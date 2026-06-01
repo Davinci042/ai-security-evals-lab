@@ -6,10 +6,6 @@ Supported providers:
 - OpenAI
 - xAI Grok through OpenAI-compatible endpoint
 
-Before running:
-1. Copy .env.example to .env
-2. Add your API keys
-3. Install requirements: pip install -r requirements.txt
 """
 
 import os
