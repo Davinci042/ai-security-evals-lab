@@ -8,4 +8,3 @@ __pycache__/
 # Keep result examples intentional; avoid committing accidental raw outputs
 results/*.csv
 !results/.gitkeep
-.env.example
